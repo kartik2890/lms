@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora Library System</title>
+    <!-- Use Inter font for modern aesthetics -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Elements for Premium Look -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <!-- Theme Toggle Button -->
+    <button id="theme-toggle-btn" class="btn-icon" title="Toggle Light/Dark Mode">🌓</button>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container"></div>
+
+    <main class="app-container">
+        
+        <!-- 1. Landing View -->
+        <section id="landing-view" class="view active">
+            <div class="glass-card text-center slide-up">
+                <div class="logo-wrapper">
+                    <div class="logo-icon">📚</div>
+                </div>
+                <h1 class="main-title">Aurora Library</h1>
+                <p class="subtitle">Welcome to the future of library management.</p>
+                <div class="btn-group-vertical mt-4">
+                    <button id="btn-goto-admin" class="btn btn-primary btn-large">Login as Admin</button>
+                    <button id="btn-goto-user" class="btn btn-secondary btn-large">Login as User</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Admin Login View -->
+        <section id="admin-login-view" class="view">
+            <div class="glass-card slide-up">
+                <button class="btn-icon back-btn" data-target="landing-view">←</button>
+                <h2 class="view-title">Admin Portal</h2>
+                <p class="subtitle mb-4">Access restricted to authorized personnel.</p>
+                
+                <form id="admin-login-form" class="auth-form">
+                    <div class="input-group">
+                        <label for="admin-username">Username</label>
+                        <input type="text" id="admin-username" required placeholder="Hint: admin">
+                    </div>
+                    <div class="input-group">
+                        <label for="admin-password">Password</label>
+                        <input type="password" id="admin-password" required placeholder="Hint: admin123">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full mt-2">Authenticiate</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 3. User Authentication View -->
+        <section id="user-auth-view" class="view">
+            <div class="glass-card slide-up">
+                <button class="btn-icon back-btn" data-target="landing-view">←</button>
+                
+                <div class="auth-toggle">
+                    <button class="toggle-btn active" id="toggle-user-login">Sign In</button>
+                    <button class="toggle-btn" id="toggle-user-signup">Sign Up</button>
+                </div>
+
+                <!-- User Login Form -->
+                <form id="user-login-form" class="auth-form mt-4">
+                    <h2 class="view-title">Welcome Back</h2>
+                    <div class="input-group">
+                        <label for="user-login-username">Username</label>
+                        <input type="text" id="user-login-username" required placeholder="Enter username">
+                    </div>
+                    <div class="input-group">
+                        <label for="user-login-password">Password</label>
+                        <input type="password" id="user-login-password" required placeholder="Enter password">
+                    </div>
+                    <button type="submit" class="btn btn-secondary btn-full mt-2">Sign In</button>
+                </form>
+
+                <!-- User Signup Form -->
+                <form id="user-signup-form" class="auth-form mt-4 hidden">
+                    <h2 class="view-title">Create Account</h2>
+                    <div class="input-group">
+                        <label for="user-signup-username">Username</label>
+                        <input type="text" id="user-signup-username" required placeholder="Choose a username">
+                    </div>
+                    <div class="input-group">
+                        <label for="user-signup-password">Password</label>
+                        <input type="password" id="user-signup-password" required placeholder="Choose a password">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full mt-2">Sign Up</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 4. Admin Dashboard -->
+        <section id="admin-dashboard-view" class="view dashboard-view">
+            <aside class="sidebar glass-panel">
+                <div class="sidebar-header">
+                    <h2>Admin Panel</h2>
+                </div>
+                <nav class="sidebar-nav">
+                    <ul>
+                        <li><button class="nav-btn active" data-tab="admin-tab-overview">Overview</button></li>
+                        <li><button class="nav-btn" data-tab="admin-tab-books">Manage Books</button></li>
+                        <li><button class="nav-btn" data-tab="admin-tab-borrowed">Borrowed Books</button></li>
+                    </ul>
+                </nav>
+                <div class="sidebar-footer">
+                    <button class="btn btn-outline btn-full logout-btn">Logout</button>
+                </div>
+            </aside>
+
+            <div class="dashboard-content">
+                <!-- Overview Tab -->
+                <div id="admin-tab-overview" class="tab-pane active slide-up">
+                    <h2 class="section-title">Library Overview</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card glass-card">
+                            <div class="stat-value" id="stat-total-books">0</div>
+                            <div class="stat-label">Total Books</div>
+                        </div>
+                        <div class="stat-card glass-card">
+                            <div class="stat-value" id="stat-available-books">0</div>
+                            <div class="stat-label">Available</div>
+                        </div>
+                        <div class="stat-card glass-card">
+                            <div class="stat-value highlight" id="stat-borrowed-books">0</div>
+                            <div class="stat-label">Borrowed</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Manage Books Tab -->
+                <div id="admin-tab-books" class="tab-pane hidden slide-up">
+                    <div class="flex-between mb-4">
+                        <h2 class="section-title">Manage Books</h2>
+                        <button class="btn btn-primary" id="btn-add-book-modal">+ Add Book</button>
+                    </div>
+                    
+                    <div class="search-bar mb-4" style="display: flex; gap: 10px;">
+                        <input type="text" id="admin-search-books" class="search-input" placeholder="Search books by title or author...">
+                        <select id="admin-category-filter" class="search-input" style="width: 250px;">
+                            <option value="">All Categories</option>
+                            <option value="Fiction">Fiction</option>
+                            <option value="Non-Fiction">Non-Fiction</option>
+                            <option value="Science">Science</option>
+                            <option value="History">History</option>
+                            <option value="Geography">Geography</option>
+                            <option value="Technology">Technology</option>
+                        </select>
+                    </div>
+
+                    <div class="table-container glass-card">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Author</th>
+                                    <th>Category</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-books-tbody">
+                                <!-- Books populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Borrowed Books Tab -->
+                <div id="admin-tab-borrowed" class="tab-pane hidden slide-up">
+                    <h2 class="section-title mb-4">Borrowed Records</h2>
+                    <div class="table-container glass-card">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Book Title</th>
+                                    <th>Borrowed By</th>
+                                    <th>Due Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-borrowed-tbody">
+                                <!-- Records populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. User Dashboard -->
+        <section id="user-dashboard-view" class="view dashboard-view">
+            <aside class="sidebar glass-panel">
+                <div class="sidebar-header">
+                    <h2>Hello, <span id="current-username-display">User</span></h2>
+                    <div class="user-stats mt-2">
+                        <span class="badge" id="user-borrow-count">0 / 3 Borrowed</span>
+                    </div>
+                </div>
+                <nav class="sidebar-nav">
+                    <ul>
+                        <li><button class="nav-btn active" data-tab="user-tab-available">Available Books</button></li>
+                        <li><button class="nav-btn" data-tab="user-tab-mybooks">My Books</button></li>
+                    </ul>
+                </nav>
+                <div class="sidebar-footer">
+                    <button class="btn btn-outline btn-full logout-btn">Logout</button>
+                </div>
+            </aside>
+
+            <div class="dashboard-content">
+                <!-- Available Books Tab -->
+                <div id="user-tab-available" class="tab-pane active slide-up">
+                    <h2 class="section-title mb-4">Library Collection</h2>
+                    <div class="search-bar mb-4" style="display: flex; gap: 10px;">
+                        <input type="text" id="user-search-books" class="search-input" placeholder="Search books by title or author...">
+                        <select id="user-category-filter" class="search-input" style="width: 250px;">
+                            <option value="">All Categories</option>
+                            <option value="Fiction">Fiction</option>
+                            <option value="Non-Fiction">Non-Fiction</option>
+                            <option value="Science">Science</option>
+                            <option value="History">History</option>
+                            <option value="Geography">Geography</option>
+                            <option value="Technology">Technology</option>
+                        </select>
+                    </div>
+                    
+                    <div class="books-grid" id="user-books-grid">
+                        <!-- Book cards populated via JS -->
+                    </div>
+                </div>
+
+                <!-- My Books Tab -->
+                <div id="user-tab-mybooks" class="tab-pane hidden slide-up">
+                    <h2 class="section-title mb-4">My Borrowed Books</h2>
+                    
+                    <div class="alert-container mb-4" id="deadline-alerts">
+                        <!-- Proximity alerts injected here -->
+                    </div>
+
+                    <div class="books-grid" id="user-mybooks-grid">
+                        <!-- Borrowed book cards populated via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modals (Hidden by default) -->
+    <div class="modal-overlay hidden" id="book-modal">
+        <div class="modal-content glass-card slide-up">
+            <div class="modal-header">
+                <h3 id="book-modal-title">Add New Book</h3>
+                <button class="close-modal-btn" id="close-book-modal">&times;</button>
+            </div>
+            <form id="book-form" class="mt-4">
+                <input type="hidden" id="book-form-id">
+                <div class="input-group">
+                    <label for="book-title">Book Title</label>
+                    <input type="text" id="book-title" required placeholder="e.g. The Great Gatsby">
+                </div>
+                <div class="input-group">
+                    <label for="book-author">Author</label>
+                    <input type="text" id="book-author" required placeholder="e.g. F. Scott Fitzgerald">
+                </div>
+                <div class="input-group">
+                    <label for="book-category">Category</label>
+                    <select id="book-category" required>
+                        <option value="Fiction">Fiction</option>
+                        <option value="Non-Fiction">Non-Fiction</option>
+                        <option value="Science">Science</option>
+                        <option value="History">History</option>
+                        <option value="Geography">Geography</option>
+                        <option value="Technology">Technology</option>
+                    </select>
+                </div>
+                <div class="mt-4 flex-end gap-2">
+                    <button type="button" class="btn btn-outline" id="cancel-book-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Book</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay hidden" id="borrow-modal">
+        <div class="modal-content glass-card slide-up">
+            <div class="modal-header">
+                <h3>Borrow Book</h3>
+                <button class="close-modal-btn" id="close-borrow-modal">&times;</button>
+            </div>
+            <p class="mt-2 mb-4 text-muted">You are borrowing: <strong id="borrow-book-title-display"></strong></p>
+            <form id="borrow-form">
+                <input type="hidden" id="borrow-book-id">
+                <div class="input-group">
+                    <label for="borrow-due-date">Select Due Date</label>
+                    <input type="date" id="borrow-due-date" required>
+                </div>
+                <p class="text-xs text-muted mt-1">* Max limit is 3 borrowed books total at any given time.</p>
+                <div class="mt-4 flex-end gap-2">
+                    <button type="button" class="btn btn-outline" id="cancel-borrow-btn">Cancel</button>
+                    <button type="submit" class="btn btn-secondary">Confirm Borrow</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
